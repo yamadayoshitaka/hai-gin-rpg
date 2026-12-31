@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {auditDev2Release} from './dev2-release-quality-gate.mjs';
+import {auditDev2Release,verifyCanonicalRuntimeIndex} from './dev2-release-quality-gate.mjs';
 
 const load=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const world=load('dev2/erindor-natural-base-placements.json');
@@ -32,30 +32,47 @@ test('current unfinished DEV2 release fails closed even with valid 800 sectors a
 });
 
 test('only 700 unique evidence rows + registered approved placements + derived index allow premerge',()=>{
- const result=auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads,indexPresent:true});
+ const result=auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads,indexPresent:true,indexVerified:true});
  assert.equal(result.ready,true,result.reasons.join('\n'));
  assert.equal(result.complete,700);
  const duplicate=fakeLedger(true).replace('| 01-01-A |','| 01-02-A |');
- const malformed=auditDev2Release({ledger:duplicate,world,registry:approved(),roads,indexPresent:true});
+ const malformed=auditDev2Release({ledger:duplicate,world,registry:approved(),roads,indexPresent:true,indexVerified:true});
  assert.equal(malformed.ready,false);
  assert.ok(malformed.reasons.includes('RELEASE_LEDGER_INCOMPLETE_SCHEMA'));
- const outOfRange=auditDev2Release({ledger:fakeLedger(true).replace('| 01-01-A |','| 36-01-A |'),world,registry:approved(),roads,indexPresent:true});
+ const outOfRange=auditDev2Release({ledger:fakeLedger(true).replace('| 01-01-A |','| 36-01-A |'),world,registry:approved(),roads,indexPresent:true,indexVerified:true});
  assert.ok(outOfRange.reasons.includes('RELEASE_LEDGER_INCOMPLETE_SCHEMA'));
 });
 
 test('post-deploy SHA must match the exact approved release revision',()=>{
  const sha='a'.repeat(40),l=fakeLedger(true),r=approved();
- assert.equal(auditDev2Release({ledger:l,world,registry:r,roads,indexPresent:true,phase:'published',actualPublishedSha:sha,expectedPublishedSha:sha}).ready,true);
+ assert.equal(auditDev2Release({ledger:l,world,registry:r,roads,indexPresent:true,indexVerified:true,phase:'published',actualPublishedSha:sha,expectedPublishedSha:sha}).ready,true);
  for(const wrong of [null,'b'.repeat(40),sha.slice(0,30)]){
-  const out=auditDev2Release({ledger:l,world,registry:r,roads,indexPresent:true,phase:'published',actualPublishedSha:wrong,expectedPublishedSha:sha});
+  const out=auditDev2Release({ledger:l,world,registry:r,roads,indexPresent:true,indexVerified:true,phase:'published',actualPublishedSha:wrong,expectedPublishedSha:sha});
   assert.equal(out.ready,false);
   assert.ok(out.reasons.includes('RELEASE_PUBLIC_SHA_UNVERIFIED'));
  }
 });
 test('world, roads and unapproved assets cannot be silently omitted',()=>{
  const l=fakeLedger(true),r=approved();
- assert.ok(auditDev2Release({ledger:l,world:{basePlacements:[]},registry:r,roads,indexPresent:true}).reasons.includes('RELEASE_CANONICAL_SECTORS'));
- assert.ok(auditDev2Release({ledger:l,world,registry:r,roads:{roads:[]},indexPresent:true}).reasons.includes('RELEASE_CANONICAL_ROADS'));
+ assert.ok(auditDev2Release({ledger:l,world:{basePlacements:[]},registry:r,roads,indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_CANONICAL_SECTORS'));
+ assert.ok(auditDev2Release({ledger:l,world,registry:r,roads:{roads:[]},indexPresent:true,indexVerified:true}).reasons.includes('RELEASE_CANONICAL_ROADS'));
  const absent={items:r.items.slice(1)};
- assert.ok(auditDev2Release({ledger:l,world,registry:absent,roads,indexPresent:true}).reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+ assert.ok(auditDev2Release({ledger:l,world,registry:absent,roads,indexPresent:true,indexVerified:true}).reasons.some(x=>x.startsWith('RELEASE_UNAPPROVED_PLACED_ASSET:')));
+});
+
+test('premerge rejects a missing verified index despite a nominally complete ledger',()=>{
+ const result=auditDev2Release({ledger:fakeLedger(true),world,registry:approved(),roads,indexPresent:true,indexVerified:false});
+ assert.equal(result.ready,false);
+ assert.ok(result.reasons.includes('RELEASE_OPTIMIZATION_INDEX_UNVERIFIED'));
+});
+
+test('release gate validates actual index data against raw Git blob SHA and 2D source',()=>{
+ const worldBytes=readFileSync(new URL('../dev2/erindor-natural-base-placements.json',import.meta.url));
+ const index=load('dev2/objects/base-runtime-index.json');
+ assert.equal(verifyCanonicalRuntimeIndex({world,registry,index,worldBytes}),true);
+ assert.equal(verifyCanonicalRuntimeIndex({world,registry,index:{...index,worldBlobSha:'f'.repeat(40)},worldBytes}),false);
+ const altered=structuredClone(index);altered.sectors[0].materialIds.push('UNREGISTERED_SURFACE');
+ assert.equal(verifyCanonicalRuntimeIndex({world,registry,index:altered,worldBytes}),false);
+ const wrong=Buffer.from(worldBytes);wrong[20]^=1;
+ assert.equal(verifyCanonicalRuntimeIndex({world,registry,index,worldBytes:wrong}),false);
 });
