@@ -1,4 +1,11 @@
 
+## 2026-12-31 第1層支持面・追加防御とCI追認
+- `9c4e5ccb` までの隔離CI：Node `52972382968` は syntax + audit 12/12 success、Chromium `52972382971` は chromium-smoke success。release-premerge-gate は skipped のためリリース受入ではない。
+- `c8e2049a`：区画gridIndexの要素数、world行列の正整数・非ゼロ、巨大サイズ座標の有限性を検査。壊れた正本をサンプルしてアバターが落下しないようfail-closedを維持。
+- `76abcdf1`：上記の不正格子・無限値・桁あふれを自動テストへ追加。**この最新コミットのCI完了は別途確認**。
+- 3D検査画面はオービット表示で実アバター歩行・衝突は未接続。10-04-D受入および全体700台帳は **393/700** 据え置き。統合・公開なし。
+
+
 ## 2026-12-31 第1層アバター支持面サンプラ（隔離開発・未受入）
 - 実装 `dev2/ui/base-canonical-support-sampler.mjs`（commit `a4ace63d`）は区画グリッドから正本第1層 `terrain.height` をワールド座標で参照し、区画外・不正な支持面値を拒否する。装飾第3層、道路・ASSYを支持面として混入させない。
 - 自動回帰 `qa/dev2-base-canonical-support-sampler.test.mjs`（commit `9c4e5ccb`）は支持面座標、区画外拒否、水位と30秒溺死の純粋ロジックを対象とする。既存 `base-avatar-physics-state.mjs` に委譲するが、3Dアバター実体への接続は未実施。
