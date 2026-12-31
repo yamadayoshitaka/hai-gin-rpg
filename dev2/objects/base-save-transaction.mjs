@@ -1,6 +1,6 @@
 // DEV2 isolated editor only. No tokens in URLs, logs, storage, or generated commits.
 export const REPO = 'yamadayoshitaka/hai-gin-rpg';
-export const BRANCH = 'dev2-base-editor-20261231';
+export const BRANCH = 'dev2-save-guard-20261231';
 export const WORLD_PATH = 'dev2/erindor-natural-base-placements.json';
 export const SECTORS_PATH = 'dev2/erindor-800-sectors.json';
 export const REGISTRY_PATH = 'dev2/objects/registry.json';
