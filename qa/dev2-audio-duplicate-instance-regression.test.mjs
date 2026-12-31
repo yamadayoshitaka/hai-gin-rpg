@@ -16,7 +16,7 @@ test('duplicate instance identifiers cannot silently route BGM to wrong stage',(
 });
 test('duplicate stage identifiers cannot silently bind a sector',()=>{
  const duplicate={...bindings,stages:[...bindings.stages,{instanceId:'stage-1',kind:'stage'}]};
- assert.throws(()=>assignSectorStage(duplicate,'sector-1','stage-1',['sector-1']),/未登録または重複ステージ/);
+ assert.throws(()=>assignSectorStage(duplicate,'sector-1','stage-1',['sector-1']),/重複ステージ/);
 });
 test('unapproved BGM remains prohibited',()=>{
  assert.throws(()=>assignInstanceBgm(bindings,'tree-1','missing',master),/未承認・未登録BGM/);
