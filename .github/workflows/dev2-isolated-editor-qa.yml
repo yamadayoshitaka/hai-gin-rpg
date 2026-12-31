@@ -230,6 +230,15 @@ jobs:
               if(mobile.width!==393||mobile.height!==851||mobile.canvasWidth<370||mobile.canvasWidth>393||mobile.canvasHeight<150||mobile.index!=='true'||!mobile.base)
                 throw Error('Pixel-class mobile viewport lost 3D canvas or verified canonical sector');
               await page.screenshot({path:'browser-smoke-artifacts/mobile-3d.png'});
+              // Landscape orientation must retain a usable 3D viewport and verified source.
+              await page.setViewportSize({width:851,height:393});
+              const landscape=await page.evaluate(()=>{
+                const rect=document.querySelector('#view').getBoundingClientRect();
+                return {width:innerWidth,height:innerHeight,canvasWidth:rect.width,canvasHeight:rect.height,index:document.documentElement.dataset.runtimeIndexVerified,base:document.documentElement.dataset.baseId};
+              });
+              if(landscape.width!==851||landscape.height!==393||landscape.canvasWidth<400||landscape.canvasHeight<100||landscape.index!=='true'||landscape.base!==mobile.base)
+                throw Error('Mobile landscape lost the verified 3D base or usable canvas');
+              await page.screenshot({path:'browser-smoke-artifacts/mobile-landscape-3d.png'});
               await page.setViewportSize({width:1280,height:900});
               const draftPage=await browser.newPage({viewport:{width:1280,height:900}});
               draftPage.on('pageerror',error=>errors.push('synthetic draft: '+error.message));
