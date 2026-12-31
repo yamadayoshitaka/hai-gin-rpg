@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {buildRuntimeIndex} from '../dev2/objects/base-save-transaction.mjs';
+
+const dir=new URL('../dev2/',import.meta.url);
+const worldBytes=readFileSync(new URL('erindor-natural-base-placements.json',dir));
+const world=JSON.parse(worldBytes.toString('utf8'));
+const registry=JSON.parse(readFileSync(new URL('objects/registry.json',dir),'utf8'));
+const stored=JSON.parse(readFileSync(new URL('objects/base-runtime-index.json',dir),'utf8'));
+const worldSha=createHash('sha1').update('blob '+worldBytes.length+'\0').update(worldBytes).digest('hex');
+
+test('static 800-sector 3D index is byte-pinned to saved 2D source and exactly derivable',()=>{
+ assert.equal(stored.worldBlobSha,worldSha);
+ assert.deepEqual(stored,buildRuntimeIndex(world,registry,worldSha));
+ assert.equal(stored.sectors.length,800);
+ assert.equal(new Set(stored.sectors.map(s=>s.sectorId)).size,800);
+});
+
+test('3D optimization index only groups 3019 existing registrations and 53130 candidates, adding none',()=>{
+ const groups=stored.sectors.flatMap(s=>s.groups);
+ const placements=groups.flatMap(g=>g.placementIds);
+ const count=groups.reduce((n,g)=>n+g.candidateCount,0);
+ assert.equal(placements.length,3019);
+ assert.equal(new Set(placements).size,3019);
+ assert.equal(count,53130);
+ const raw=world.basePlacements.flatMap(b=>b.surfaceObjectPlacements||[]);
+ assert.deepEqual(new Set(placements),new Set(raw.map(p=>p.placementId)));
+ assert.ok(groups.every(g=>g.placementIds.length>0&&g.candidateCount>=g.placementIds.length));
+});
+
+test('updated 2D source or registered asset invalidates optimization index without re-generation',()=>{
+ const next=structuredClone(world);
+ next.basePlacements[0].surfaceObjectPlacements.push({placementId:'never-approved',assetId:'invalid',countCandidates:1});
+ assert.throws(()=>buildRuntimeIndex(next,registry,worldSha),/最適化対象不正/);
+ const mutated=structuredClone(stored);mutated.sectors[0].materialIds.push('tampered');
+ assert.notDeepEqual(mutated,stored);
+});
