@@ -2,7 +2,7 @@
 import {createInstanceAudioResolver} from './object-instance-audio-resolver.mjs';
 export function resolveSectorBgm({bindings,master,sectorId,knownSectorIds}){
  if(!bindings||!master||!Array.isArray(knownSectorIds)||!knownSectorIds.includes(sectorId))throw Error('unregistered sector');
- if(!bindings.continent?.instanceId||bindings.continent.kind!=='continent')throw Error('invalid continent instance');
+ if(!bindings.continent?.instanceId||bindings.continent.kind!=='continent'||bindings.continent.parentInstanceId)throw Error('invalid continent instance');
  if(!Array.isArray(bindings.stages||[])||!Array.isArray(bindings.objectInstances||[])||!Array.isArray(master.tracks))throw Error('invalid audio master arrays');
  const stages=bindings.stages||[],objects=bindings.objectInstances||[];
  const ids=new Set([bindings.continent.instanceId]);
@@ -11,6 +11,7 @@ export function resolveSectorBgm({bindings,master,sectorId,knownSectorIds}){
   ids.add(item.instanceId);
  }
  for(const stage of stages)if(stage.kind!=='stage'||stage.parentInstanceId!==bindings.continent.instanceId)throw Error('invalid stage hierarchy');
+ for(const object of objects)if(object.kind==='continent'||object.kind==='stage')throw Error('invalid object instance kind');
  if(bindings.sectorStages!=null&&(typeof bindings.sectorStages!=='object'||Array.isArray(bindings.sectorStages)))throw Error('invalid sector stage bindings');
  for(const [sector,stageId] of Object.entries(bindings.sectorStages||{})){
   if(!knownSectorIds.includes(sector))throw Error('unregistered sector binding '+sector);
